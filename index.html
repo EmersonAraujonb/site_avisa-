@@ -1,9 +1,16 @@
 <!DOCTYPE html>
+<!--
+  NOTA PARA DEPLOY NO NETLIFY (SPA / URLs dedicadas):
+  Crie um arquivo chamado `_redirects` na raiz do deploy com o conteúdo:
+  /*    /index.html   200
+  Isso garante que acessar diretamente https://appavisai.com.br/termos-de-uso
+  ou https://appavisai.com.br/privacidade abra a página correta sem erro 404.
+-->
 <html lang="pt-BR" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Avisaí — Seu assistente pessoal</title>
+  <title>Avisaí — baixe o app de lembretes</title>
   <meta name="description" content="Lembretes, contas, listas de compras, manutenção, saúde e treinos em um só app, com sincronização e uso offline." />
   
   <!-- Google Fonts: Plus Jakarta Sans & Inter -->
@@ -80,7 +87,7 @@
 
   <!-- HEADER -->
   <header class="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
-    <a href="#" class="group flex items-center gap-3 text-xl font-bold tracking-tight text-white">
+    <a href="/" data-route="/" class="group flex items-center gap-3 text-xl font-bold tracking-tight text-white">
       <!-- Logo SVG inline: sino branco em fundo azul arredondado (40x40px) -->
       <span class="flex size-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 shadow-lg shadow-blue-600/30 transition-transform duration-300 group-hover:scale-105">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo do Avisaí: sino branco em fundo azul">
@@ -92,13 +99,19 @@
       <span>AVISAÍ</span>
     </a>
 
-    <a href="#download" class="rounded-full border border-slate-800 bg-slate-900/50 px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-slate-700 hover:bg-slate-800 hover:text-white">
-      Baixar
-    </a>
+    <div class="flex items-center gap-3">
+      <a id="header-back-home" href="/" data-route="/" class="hidden items-center gap-1.5 rounded-full border border-slate-800 bg-slate-900/50 px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-slate-700 hover:bg-slate-800 hover:text-white">
+        <i data-lucide="arrow-left" class="size-4"></i>
+        <span>Início</span>
+      </a>
+      <a id="header-download-btn" href="#download" class="rounded-full border border-slate-800 bg-slate-900/50 px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-slate-700 hover:bg-slate-800 hover:text-white">
+        Baixar
+      </a>
+    </div>
   </header>
 
-  <!-- MAIN CONTENT -->
-  <main>
+  <!-- VIEW 1: LANDING PAGE (/) -->
+  <main id="view-home">
     <!-- HERO SECTION -->
     <section class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 py-12 sm:grid-cols-2 md:py-16">
       <!-- Left Column (order-1): Texto principal e botão de download Google Play -->
@@ -342,176 +355,170 @@
     </section>
   </main>
 
+  <!-- VIEW 2: TERMOS DE USO (/termos-de-uso) -->
+  <main id="view-terms" class="hidden mx-auto max-w-3xl px-6 py-10 md:py-14">
+    <div class="mb-6">
+      <a href="/" data-route="/" class="inline-flex items-center gap-2 rounded-full border border-slate-800 bg-slate-900/70 px-4 py-2 text-sm font-medium text-slate-300 transition hover:border-slate-700 hover:bg-slate-800 hover:text-white">
+        <i data-lucide="arrow-left" class="size-4"></i>
+        <span>Voltar para o início</span>
+      </a>
+    </div>
+
+    <article class="rounded-3xl border border-slate-800 bg-slate-900/90 p-6 sm:p-10 shadow-2xl space-y-6 text-sm leading-relaxed text-slate-300">
+      <div class="border-b border-slate-800 pb-6">
+        <div class="inline-flex items-center gap-2 rounded-full bg-blue-600/15 px-3 py-1 text-xs font-semibold text-sky-400 ring-1 ring-inset ring-sky-400/20 mb-3">
+          <i data-lucide="file-text" class="size-3.5"></i>
+          <span>Documento Legal • Avisaí</span>
+        </div>
+        <h1 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">Termos de Uso</h1>
+        <p class="mt-2 text-xs text-slate-400">Última atualização: Janeiro de 2026 • appavisai.com.br/termos-de-uso</p>
+      </div>
+
+      <p>
+        Bem-vindo ao <strong>Avisaí</strong>. Ao baixar, instalar ou utilizar nosso aplicativo para Android, você concorda integralmente com estes Termos de Uso. Caso não concorde com alguma condição, recomendamos não utilizar o aplicativo.
+      </p>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-bold text-white">1. Aceitação e Objeto do Serviço</h2>
+        <p class="text-slate-400">
+          O Avisaí é um assistente pessoal de organização que permite criar e gerenciar lembretes, contas a pagar, listas de compras, manutenções periódicas, rotinas de saúde e treinos físicos, oferecendo recursos de uso offline e sincronização entre dispositivos.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-bold text-white">2. Cadastro e Conta do Usuário</h2>
+        <p class="text-slate-400">
+          O uso básico offline dispensa cadastro prévio. Para habilitar a sincronização em nuvem entre múltiplos aparelhos, poderá ser necessário vincular uma conta válida. Você é responsável por manter a confidencialidade de suas credenciais de acesso e pela veracidade das informações inseridas.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-bold text-white">3. Uso Adequado</h2>
+        <p class="text-slate-400">
+          Você compromete-se a utilizar o Avisaí apenas para fins pessoais e lícitos, abstendo-se de realizar engenharia reversa, tentar comprometer a segurança dos servidores de sincronização ou utilizar o aplicativo para atividades ilícitas ou abusivas.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-bold text-white">4. Limitações de Responsabilidade (Saúde, Finanças e Notificações)</h2>
+        <p class="text-slate-400">
+          O Avisaí atua exclusivamente como ferramenta de apoio organizacional:
+        </p>
+        <ul class="mt-1.5 list-disc space-y-1.5 pl-5 text-slate-400">
+          <li><strong>Saúde:</strong> Lembretes de medicamentos, consultas e exames não substituem orientação, diagnóstico ou prescrição médica profissional.</li>
+          <li><strong>Finanças:</strong> Os avisos de vencimento de contas auxiliam no seu controle pessoal, mas o pagamento pontual, taxas ou eventuais encargos bancários são de responsabilidade exclusiva do usuário.</li>
+          <li><strong>Notificações no Android:</strong> O disparo pontual dos alertas depende das permissões concedidas e das configurações de economia de bateria do sistema operacional do seu aparelho.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-bold text-white">5. Propriedade Intelectual</h2>
+        <p class="text-slate-400">
+          A marca <strong>Avisaí</strong>, seu logotipo, identidade visual, código-fonte, textos e demais elementos do aplicativo são protegidos pelas leis brasileiras de propriedade intelectual e direitos autorais, sendo vedada sua reprodução sem autorização expressa.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-bold text-white">6. Alterações dos Termos e Legislação Aplicável</h2>
+        <p class="text-slate-400">
+          Estes Termos podem ser atualizados periodicamente para refletir melhorias no aplicativo ou exigências legais, entrando em vigor após sua publicação. Estes Termos são regidos pelas leis da República Federativa do Brasil, ficando eleito o foro do domicílio do usuário no Brasil para dirimir eventuais controvérsias.
+        </p>
+      </section>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 border-t border-slate-800 pt-6">
+        <a href="/privacidade" data-route="/privacidade" class="text-sm font-medium text-sky-400 transition hover:underline">
+          Ler Política de Privacidade →
+        </a>
+        <a href="/" data-route="/" class="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-500">
+          Voltar para o início
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <!-- VIEW 3: POLÍTICA DE PRIVACIDADE (/privacidade) -->
+  <main id="view-privacy" class="hidden mx-auto max-w-3xl px-6 py-10 md:py-14">
+    <div class="mb-6">
+      <a href="/" data-route="/" class="inline-flex items-center gap-2 rounded-full border border-slate-800 bg-slate-900/70 px-4 py-2 text-sm font-medium text-slate-300 transition hover:border-slate-700 hover:bg-slate-800 hover:text-white">
+        <i data-lucide="arrow-left" class="size-4"></i>
+        <span>Voltar para o início</span>
+      </a>
+    </div>
+
+    <article class="rounded-3xl border border-slate-800 bg-slate-900/90 p-6 sm:p-10 shadow-2xl space-y-6 text-sm leading-relaxed text-slate-300">
+      <div class="border-b border-slate-800 pb-6">
+        <div class="inline-flex items-center gap-2 rounded-full bg-blue-600/15 px-3 py-1 text-xs font-semibold text-sky-400 ring-1 ring-inset ring-sky-400/20 mb-3">
+          <i data-lucide="shield-check" class="size-3.5"></i>
+          <span>LGPD & Privacidade • Avisaí</span>
+        </div>
+        <h1 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">Política de Privacidade</h1>
+        <p class="mt-2 text-xs text-slate-400">Última atualização: Janeiro de 2026 • appavisai.com.br/privacidade</p>
+      </div>
+
+      <p>
+        O <strong>Avisaí</strong> respeita a sua privacidade e está comprometido em proteger os dados pessoais que você registra para organizar sua rotina diária, em total conformidade com a <strong>Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018)</strong>.
+      </p>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-bold text-white">1. Coleta Mínima de Dados</h2>
+        <p class="text-slate-400">
+          Coletamos apenas as informações estritamente necessárias para o funcionamento do aplicativo: os registros criados por você (lembretes, contas, listas de compras, manutenções, saúde e treinos) e, caso opte pela sincronização em nuvem, os dados básicos de autenticação da sua conta vinculada.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-bold text-white">2. Armazenamento Local (Offline) e Sincronização na Nuvem</h2>
+        <p class="text-slate-400">
+          Seus registros são salvos localmente no dispositivo para garantir acesso imediato mesmo sem internet. Quando você ativa a sincronização e está conectado, os dados são transmitidos com criptografia (TLS) e armazenados de forma segura na nuvem apenas para manter seus aparelhos atualizados.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-bold text-white">3. Finalidade e Não Compartilhamento</h2>
+        <p class="text-slate-400">
+          Utilizamos seus dados exclusivamente para exibir sua organização pessoal, disparar alertas locais agendados e realizar a sincronização entre seus dispositivos. Não vendemos, alugamos ou compartilhamos seus dados pessoais com terceiros para fins comerciais ou publicitários.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-base font-bold text-white">4. Direitos do Titular e Exclusão de Dados (LGPD)</h2>
+        <p class="text-slate-400">
+          Nos termos da LGPD, você tem direito a acessar, corrigir, exportar e excluir seus dados pessoais a qualquer momento. A exclusão definitiva dos registros locais e da conta sincronizada em nuvem pode ser realizada diretamente nas configurações do aplicativo.
+        </p>
+      </section>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 border-t border-slate-800 pt-6">
+        <a href="/termos-de-uso" data-route="/termos-de-uso" class="text-sm font-medium text-sky-400 transition hover:underline">
+          ← Ler Termos de Uso
+        </a>
+        <a href="/" data-route="/" class="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-500">
+          Voltar para o início
+        </a>
+      </div>
+    </article>
+  </main>
+
   <!-- FOOTER -->
   <footer class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-slate-800/60 px-6 py-10 text-sm text-slate-400">
     <span>© 2026 Avisaí. Todos os direitos reservados.</span>
-    <div class="flex flex-wrap items-center gap-6">
-      <button 
-        id="open-terms-btn" 
-        type="button" 
-        class="h-auto p-0 font-medium text-sky-400 transition hover:underline focus:outline-none"
+    <nav aria-label="Links legais" class="flex flex-wrap items-center gap-6">
+      <a 
+        href="/termos-de-uso" 
+        data-route="/termos-de-uso"
+        class="h-auto p-0 font-medium text-sky-400 transition hover:underline"
       >
         Termos de Uso
-      </button>
+      </a>
       <span class="text-slate-700 select-none" aria-hidden="true">•</span>
-      <button 
-        id="open-privacy-btn" 
-        type="button" 
-        class="h-auto p-0 font-medium text-sky-400 transition hover:underline focus:outline-none"
+      <a 
+        href="/privacidade" 
+        data-route="/privacidade"
+        class="h-auto p-0 font-medium text-sky-400 transition hover:underline"
       >
         Política de Privacidade
-      </button>
-    </div>
+      </a>
+    </nav>
   </footer>
-
-  <!-- TERMS OF USE MODAL -->
-  <div id="terms-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="terms-modal-title">
-    <div class="relative max-h-[85vh] w-full max-w-2xl overflow-hidden rounded-3xl border border-slate-800 bg-slate-900 shadow-2xl">
-      <!-- Modal Header -->
-      <div class="flex items-center justify-between border-b border-slate-800 px-6 py-4">
-        <div class="flex items-center gap-2.5">
-          <span class="flex size-8 items-center justify-center rounded-lg bg-blue-600/20 text-blue-400">
-            <i data-lucide="file-text" class="size-5"></i>
-          </span>
-          <h3 id="terms-modal-title" class="text-lg font-bold text-white">Termos de Uso — Avisaí</h3>
-        </div>
-        <button id="close-terms-btn" type="button" class="rounded-full p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white" aria-label="Fechar">
-          <i data-lucide="x" class="size-5"></i>
-        </button>
-      </div>
-
-      <!-- Modal Content -->
-      <div class="max-h-[60vh] overflow-y-auto px-6 py-5 space-y-4 text-sm leading-relaxed text-slate-300">
-        <p class="text-xs text-slate-400">Última atualização: Janeiro de 2026</p>
-
-        <p>
-          Bem-vindo ao <strong>Avisaí</strong>. Ao baixar, instalar ou utilizar nosso aplicativo para Android, você concorda integralmente com estes Termos de Uso. Caso não concorde com alguma condição, recomendamos não utilizar o aplicativo.
-        </p>
-
-        <div>
-          <h4 class="font-bold text-white mb-1">1. Aceitação e Objeto do Serviço</h4>
-          <p class="text-slate-400">
-            O Avisaí é um assistente pessoal de organização que permite criar e gerenciar lembretes, contas a pagar, listas de compras, manutenções periódicas, rotinas de saúde e treinos físicos, oferecendo recursos de uso offline e sincronização entre dispositivos.
-          </p>
-        </div>
-
-        <div>
-          <h4 class="font-bold text-white mb-1">2. Cadastro e Conta do Usuário</h4>
-          <p class="text-slate-400">
-            O uso básico offline dispensa cadastro prévio. Para habilitar a sincronização em nuvem entre múltiplos aparelhos, poderá ser necessário vincular uma conta válida. Você é responsável por manter a confidencialidade de suas credenciais de acesso e pela veracidade das informações inseridas.
-          </p>
-        </div>
-
-        <div>
-          <h4 class="font-bold text-white mb-1">3. Uso Adequado</h4>
-          <p class="text-slate-400">
-            Você compromete-se a utilizar o Avisaí apenas para fins pessoais e lícitos, abstendo-se de realizar engenharia reversa, tentar comprometer a segurança dos servidores de sincronização ou utilizar o aplicativo para atividades ilícitas ou abusivas.
-          </p>
-        </div>
-
-        <div>
-          <h4 class="font-bold text-white mb-1">4. Limitações de Responsabilidade (Saúde, Finanças e Notificações)</h4>
-          <p class="text-slate-400">
-            O Avisaí atua exclusivamente como ferramenta de apoio organizacional:
-          </p>
-          <ul class="mt-1.5 list-disc space-y-1 pl-5 text-slate-400">
-            <li><strong>Saúde:</strong> Lembretes de medicamentos, consultas e exames não substituem orientação, diagnóstico ou prescrição médica profissional.</li>
-            <li><strong>Finanças:</strong> Os avisos de vencimento de contas auxiliam no seu controle pessoal, mas o pagamento pontual, taxas ou eventuais encargos bancários são de responsabilidade exclusiva do usuário.</li>
-            <li><strong>Notificações no Android:</strong> O disparo pontual dos alertas depende das permissões concedidas e das configurações de economia de bateria do sistema operacional do seu aparelho.</li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="font-bold text-white mb-1">5. Propriedade Intelectual</h4>
-          <p class="text-slate-400">
-            A marca <strong>Avisaí</strong>, seu logotipo, identidade visual, código-fonte, textos e demais elementos do aplicativo são protegidos pelas leis brasileiras de propriedade intelectual e direitos autorais, sendo vedada sua reprodução sem autorização expressa.
-          </p>
-        </div>
-
-        <div>
-          <h4 class="font-bold text-white mb-1">6. Alterações dos Termos e Legislação Aplicável</h4>
-          <p class="text-slate-400">
-            Estes Termos podem ser atualizados periodicamente para refletir melhorias no aplicativo ou exigências legais, entrando em vigor após sua publicação. Estes Termos são regidos pelas leis da República Federativa do Brasil, ficando eleito o foro do domicílio do usuário no Brasil para dirimir eventuais controvérsias.
-          </p>
-        </div>
-      </div>
-
-      <!-- Modal Footer -->
-      <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 bg-slate-900/95 px-6 py-4">
-        <button id="switch-to-privacy-btn" type="button" class="text-xs font-medium text-sky-400 transition hover:underline">
-          Ver Política de Privacidade →
-        </button>
-        <button id="confirm-terms-btn" type="button" class="rounded-xl bg-blue-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-blue-500">
-          Concordo e Fechar
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- PRIVACY POLICY MODAL -->
-  <div id="privacy-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title">
-    <div class="relative max-h-[85vh] w-full max-w-2xl overflow-hidden rounded-3xl border border-slate-800 bg-slate-900 shadow-2xl">
-      <!-- Modal Header -->
-      <div class="flex items-center justify-between border-b border-slate-800 px-6 py-4">
-        <div class="flex items-center gap-2.5">
-          <span class="flex size-8 items-center justify-center rounded-lg bg-blue-600/20 text-blue-400">
-            <i data-lucide="shield-check" class="size-5"></i>
-          </span>
-          <h3 id="privacy-modal-title" class="text-lg font-bold text-white">Política de Privacidade — Avisaí</h3>
-        </div>
-        <button id="close-privacy-btn" type="button" class="rounded-full p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white" aria-label="Fechar">
-          <i data-lucide="x" class="size-5"></i>
-        </button>
-      </div>
-
-      <!-- Modal Content -->
-      <div class="max-h-[60vh] overflow-y-auto px-6 py-5 space-y-4 text-sm leading-relaxed text-slate-300">
-        <p class="text-xs text-slate-400">Última atualização: Janeiro de 2026</p>
-        
-        <p>
-          O <strong>Avisaí</strong> respeita a sua privacidade e está comprometido em proteger os dados pessoais que você registra para organizar sua rotina diária, em total conformidade com a <strong>Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018)</strong>.
-        </p>
-
-        <div>
-          <h4 class="font-bold text-white mb-1">1. Coleta Mínima de Dados</h4>
-          <p class="text-slate-400">
-            Coletamos apenas as informações estritamente necessárias para o funcionamento do aplicativo: os registros criados por você (lembretes, contas, listas de compras, manutenções, saúde e treinos) e, caso opte pela sincronização em nuvem, os dados básicos de autenticação da sua conta vinculada.
-          </p>
-        </div>
-
-        <div>
-          <h4 class="font-bold text-white mb-1">2. Armazenamento Local (Offline) e Sincronização na Nuvem</h4>
-          <p class="text-slate-400">
-            Seus registros são salvos localmente no dispositivo para garantir acesso imediato mesmo sem internet. Quando você ativa a sincronização e está conectado, os dados são transmitidos com criptografia (TLS) e armazenados de forma segura na nuvem apenas para manter seus aparelhos atualizados.
-          </p>
-        </div>
-
-        <div>
-          <h4 class="font-bold text-white mb-1">3. Finalidade e Não Compartilhamento</h4>
-          <p class="text-slate-400">
-            Utilizamos seus dados exclusivamente para exibir sua organização pessoal, disparar alertas locais agendados e realizar a sincronização entre seus dispositivos. Não vendemos, alugamos ou compartilhamos seus dados pessoais com terceiros para fins comerciais ou publicitários.
-          </p>
-        </div>
-
-        <div>
-          <h4 class="font-bold text-white mb-1">4. Direitos do Titular e Exclusão de Dados (LGPD)</h4>
-          <p class="text-slate-400">
-            Nos termos da LGPD, você tem direito a acessar, corrigir, exportar e excluir seus dados pessoais a qualquer momento. A exclusão definitiva dos registros locais e da conta sincronizada em nuvem pode ser realizada diretamente nas configurações do aplicativo.
-          </p>
-        </div>
-      </div>
-
-      <!-- Modal Footer -->
-      <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 bg-slate-900/95 px-6 py-4">
-        <button id="switch-to-terms-btn" type="button" class="text-xs font-medium text-sky-400 transition hover:underline">
-          ← Ver Termos de Uso
-        </button>
-        <button id="confirm-privacy-btn" type="button" class="rounded-xl bg-blue-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-blue-500">
-          Entendi
-        </button>
-      </div>
-    </div>
-  </div>
 
   <!-- INTERACTIVE SCRIPT -->
   <script>
@@ -779,64 +786,86 @@
     // Initial render of phone reminders
     renderReminders();
 
-    // --- 2. Legal Modals (Terms of Use & Privacy Policy) Logic ---
-    const termsModal = document.getElementById('terms-modal');
-    const openTermsBtn = document.getElementById('open-terms-btn');
-    const closeTermsBtn = document.getElementById('close-terms-btn');
-    const confirmTermsBtn = document.getElementById('confirm-terms-btn');
-    const switchToPrivacyBtn = document.getElementById('switch-to-privacy-btn');
+    // --- 2. Dedicated URL Routing (/ , /termos-de-uso , /privacidade) ---
+    const viewHome = document.getElementById('view-home');
+    const viewTerms = document.getElementById('view-terms');
+    const viewPrivacy = document.getElementById('view-privacy');
+    const headerBackHome = document.getElementById('header-back-home');
+    const headerDownloadBtn = document.getElementById('header-download-btn');
 
-    const privacyModal = document.getElementById('privacy-modal');
-    const openPrivacyBtn = document.getElementById('open-privacy-btn');
-    const closePrivacyBtn = document.getElementById('close-privacy-btn');
-    const confirmPrivacyBtn = document.getElementById('confirm-privacy-btn');
-    const switchToTermsBtn = document.getElementById('switch-to-terms-btn');
+    function normalizeRoute(pathname) {
+      const clean = (pathname || '/').replace(/\/+$/, '') || '/';
+      if (clean === '/termos-de-uso' || clean === '/termos') return '/termos-de-uso';
+      if (clean === '/privacidade') return '/privacidade';
+      return '/';
+    }
 
-    function openModal(modalEl) {
-      modalEl.classList.remove('hidden');
-      modalEl.classList.add('flex');
-      document.body.style.overflow = 'hidden';
+    function renderRoute(routePath, { pushState = false } = {}) {
+      const route = normalizeRoute(routePath);
+
+      if (pushState && window.location.pathname !== route) {
+        try {
+          window.history.pushState({ route }, '', route);
+        } catch (err) {
+          // Fallback silencioso se o ambiente sandbox restringir pushState
+          window.location.hash = route === '/' ? '' : route;
+        }
+      }
+
+      // Toggle views
+      viewHome.classList.toggle('hidden', route !== '/');
+      viewTerms.classList.toggle('hidden', route !== '/termos-de-uso');
+      viewPrivacy.classList.toggle('hidden', route !== '/privacidade');
+
+      // Toggle header contextual actions
+      if (route === '/') {
+        headerBackHome.classList.add('hidden');
+        headerBackHome.classList.remove('inline-flex');
+        headerDownloadBtn.classList.remove('hidden');
+        document.title = 'Avisaí — baixe o app de lembretes';
+      } else {
+        headerBackHome.classList.remove('hidden');
+        headerBackHome.classList.add('inline-flex');
+        headerDownloadBtn.classList.add('hidden');
+        document.title = route === '/termos-de-uso'
+          ? 'Termos de Uso — Avisaí'
+          : 'Política de Privacidade — Avisaí';
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       lucide.createIcons();
     }
 
-    function closeModal(modalEl) {
-      modalEl.classList.add('hidden');
-      modalEl.classList.remove('flex');
-      document.body.style.overflow = '';
-    }
+    // Intercept clicks on internal route links (<a href="/termos-de-uso" data-route="/termos-de-uso">)
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[data-route]');
+      if (!link) return;
+      // Permite abrir em nova aba com Ctrl/Cmd/Shift/clique do meio normalmente
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
 
-    // Terms of Use triggers
-    openTermsBtn.addEventListener('click', () => openModal(termsModal));
-    closeTermsBtn.addEventListener('click', () => closeModal(termsModal));
-    confirmTermsBtn.addEventListener('click', () => closeModal(termsModal));
-    switchToPrivacyBtn.addEventListener('click', () => {
-      closeModal(termsModal);
-      openModal(privacyModal);
+      e.preventDefault();
+      const targetRoute = link.getAttribute('data-route');
+      renderRoute(targetRoute, { pushState: true });
     });
 
-    // Privacy Policy triggers
-    openPrivacyBtn.addEventListener('click', () => openModal(privacyModal));
-    closePrivacyBtn.addEventListener('click', () => closeModal(privacyModal));
-    confirmPrivacyBtn.addEventListener('click', () => closeModal(privacyModal));
-    switchToTermsBtn.addEventListener('click', () => {
-      closeModal(privacyModal);
-      openModal(termsModal);
+    // Suporte aos botões Voltar e Avançar do navegador
+    window.addEventListener('popstate', () => {
+      renderRoute(window.location.pathname, { pushState: false });
     });
 
-    // Backdrop click close
-    [termsModal, privacyModal].forEach(modal => {
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) closeModal(modal);
-      });
-    });
-
-    // ESC key close
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        if (!termsModal.classList.contains('hidden')) closeModal(termsModal);
-        if (!privacyModal.classList.contains('hidden')) closeModal(privacyModal);
+    // Sincroniza URL inicial (ex.: acesso direto a /termos-de-uso ou /privacidade)
+    (function initRouter() {
+      const initialPath = window.location.hash.startsWith('#/')
+        ? window.location.hash.slice(1)
+        : window.location.pathname;
+      const normalized = normalizeRoute(initialPath);
+      if (window.location.pathname !== normalized && normalized !== '/') {
+        try {
+          window.history.replaceState({ route: normalized }, '', normalized);
+        } catch (err) {}
       }
-    });
+      renderRoute(normalized, { pushState: false });
+    })();
   </script>
 </body>
 </html>

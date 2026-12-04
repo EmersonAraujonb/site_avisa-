@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avisaí — Seu assistente pessoal</title>
+  <meta name="description" content="Lembretes, contas, listas de compras, manutenção, saúde e treinos em um só app, com sincronização e uso offline." />
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            background: '#090d16',
+            card: '#0f172a',
+            secondary: '#1e293b',
+            primary: '#2563eb',
+            accent: '#38bdf8',
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --glow: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(37, 99, 235, 0.28), rgba(56, 189, 248, 0.08) 45%, transparent 75%);
+    }
+
+    body {
+      background-color: #090d16;
+      background-image: var(--glow);
+      background-repeat: no-repeat;
+      color: #f8fafc;
+    }
+
+    /* Custom subtle scrollbar inside phone mockup */
+    .phone-scroll::-webkit-scrollbar {
+      width: 3px;
+    }
+    .phone-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .phone-scroll::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.25);
+      border-radius: 9999px;
+    }
+
+    /* Smooth item transitions */
+    .reminder-card {
+      transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- HEADER -->
+  <header class="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
+    <a href="#" class="group flex items-center gap-3 text-xl font-bold tracking-tight text-white">
+      <!-- Logo SVG inline: sino branco em fundo azul arredondado (40x40px) -->
+      <span class="flex size-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 shadow-lg shadow-blue-600/30 transition-transform duration-300 group-hover:scale-105">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo do Avisaí: sino branco em fundo azul">
+          <path d="M18 8C18 6.4087 17.3679 4.88258 16.2426 3.75736C15.1174 2.63214 13.5913 2 12 2C10.4087 2 8.88258 2.63214 7.75736 3.75736C6.63214 4.88258 6 6.4087 6 8C6 15 3 17 3 17H21C21 17 18 15 18 8Z" fill="white"/>
+          <path d="M13.73 21C13.5542 21.3031 13.3019 21.5547 12.9982 21.7295C12.6946 21.9044 12.3504 21.9965 12 21.9965C11.6496 21.9965 11.3054 21.9044 11.0018 21.7295C10.6982 21.5547 10.4458 21.3031 10.27 21" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="17.5" cy="5.5" r="2.5" fill="#38bdf8" stroke="#1d4ed8" stroke-width="1.2"/>
+        </svg>
+      </span>
+      <span>Avisaí</span>
+    </a>
+
+    <a href="#download" class="rounded-full border border-slate-800 bg-slate-900/50 px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-slate-700 hover:bg-slate-800 hover:text-white">
+      Baixar
+    </a>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <!-- HERO SECTION -->
+    <section class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 py-12 sm:grid-cols-2 md:py-16">
+      <!-- Left Column (order-1): Texto principal e botão de download Google Play -->
+      <div class="order-1 flex flex-col items-start text-left">
+        <p class="mb-4 inline-flex items-center gap-2 rounded-full bg-sky-500/15 px-3 py-1 text-sm font-medium text-sky-400 ring-1 ring-inset ring-sky-400/20">
+          <span class="size-1.5 rounded-full bg-sky-400 animate-pulse"></span>
+          Grátis para Android
+        </p>
+
+        <h1 class="text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl md:text-6xl">
+          Seu assistente pessoal para não esquecer nada.
+        </h1>
+
+        <p class="mt-6 max-w-md text-base leading-relaxed text-slate-400 sm:text-lg">
+          Lembretes, contas, compras, manutenção, saúde e treinos em um só lugar. Sincroniza entre aparelhos e funciona até sem internet.
+        </p>
+
+        <!-- StoreButtons -->
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="https://play.google.com/store" target="_blank" rel="noreferrer" class="inline-flex items-center gap-3 rounded-2xl bg-blue-600 px-5 py-3 text-white shadow-lg shadow-blue-600/25 transition hover:brightness-110 active:scale-[0.99]">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="size-6 shrink-0" aria-hidden="true">
+              <path d="M3.609 1.814L13.792 12 3.61 22.186a1.98 1.98 0 0 1-.61-1.43V3.244c0-.553.226-1.064.609-1.43z" fill="#38BDF8"/>
+              <path d="M17.207 8.585L13.792 12l3.415 3.415 3.854-2.192c.785-.446.785-1.999 0-2.446l-3.854-2.192z" fill="#FACC15"/>
+              <path d="M3.61 22.186L13.792 12l3.415 3.415-11.832 6.729c-.665.378-1.367.352-1.765.042z" fill="#F43F5E"/>
+              <path d="M17.207 8.585L5.375 1.856c-.398-.31-1.1-.336-1.766-.042L13.792 12l3.415-3.415z" fill="#4ADE80"/>
+            </svg>
+            <span class="text-left leading-tight">
+              <span class="block text-xs font-normal text-blue-100">Disponível no</span>
+              <span class="font-bold tracking-tight">Google Play</span>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column (order-2): Interactive Realistic Android Phone Mockup ("Meus lembretes") -->
+      <div class="order-2 relative flex justify-center sm:justify-end">
+        <!-- Ambient Radial Glow Behind Phone -->
+        <div class="pointer-events-none absolute -inset-4 rounded-full bg-blue-600/20 blur-3xl"></div>
+
+        <!-- Phone Frame -->
+        <div class="relative mx-auto w-full max-w-[305px] sm:max-w-[336px] rounded-[2.6rem] border-[8px] border-slate-800 bg-white shadow-2xl shadow-black/80 ring-1 ring-slate-700/60 overflow-hidden animate-float text-slate-800">
+          
+          <!-- 1. Top Bar Android com fundo branco -->
+          <div class="bg-white">
+            <!-- Barra de status discreta no topo ('21:32', ícones sutis de Wi-Fi, 4G e bateria 54%) -->
+            <div class="flex items-center justify-between px-5 pt-2.5 pb-1 text-[10px] font-medium text-slate-600 select-none">
+              <div class="flex items-center gap-1.5">
+                <span class="font-semibold text-slate-700">21:32</span>
+                <span class="size-1 rounded-full bg-slate-500"></span>
+              </div>
+              <div class="flex items-center gap-1.5 text-slate-600">
+                <i data-lucide="wifi" class="size-3 stroke-[2.2]"></i>
+                <span class="text-[8.5px] font-bold tracking-tighter leading-none">4G</span>
+                <span class="inline-flex items-center rounded-[3px] border border-slate-500 px-1 py-[0.5px] text-[8.5px] font-bold leading-none text-slate-700">
+                  54
+                </span>
+              </div>
+            </div>
+
+            <!-- Cabeçalho com seta para a esquerda (←) e título 'Meus lembretes' -->
+            <div class="flex items-center gap-3.5 px-4 pt-2 pb-2.5">
+              <button 
+                id="phone-back-btn"
+                type="button" 
+                title="Voltar / Resetar filtros"
+                class="flex size-7 items-center justify-center rounded-full text-slate-800 transition hover:bg-slate-100 active:scale-95"
+              >
+                <i data-lucide="arrow-left" class="size-5 stroke-[2]"></i>
+              </button>
+              <h2 class="text-[17px] font-semibold tracking-tight text-[#1E293B]">
+                Meus lembretes
+              </h2>
+            </div>
+
+            <!-- Barra de abas com borda inferior sutil e indicador azul (#2563EB) -->
+            <div class="grid grid-cols-4 border-b border-slate-200/90 px-1 text-center text-[11.5px]" id="phone-tabs">
+              <button 
+                type="button" 
+                data-tab="todos" 
+                class="phone-tab relative py-2.5 font-semibold text-[#2563EB] transition"
+              >
+                Todos
+                <span class="tab-indicator absolute inset-x-3 bottom-0 h-[2.5px] rounded-t-full bg-[#2563EB]"></span>
+              </button>
+              <button 
+                type="button" 
+                data-tab="hoje" 
+                class="phone-tab relative py-2.5 font-medium text-slate-600 hover:text-slate-900 transition"
+              >
+                Hoje
+                <span class="tab-indicator hidden absolute inset-x-3 bottom-0 h-[2.5px] rounded-t-full bg-[#2563EB]"></span>
+              </button>
+              <button 
+                type="button" 
+                data-tab="proximos" 
+                class="phone-tab relative py-2.5 font-medium text-slate-600 hover:text-slate-900 transition"
+              >
+                Próximos
+                <span class="tab-indicator hidden absolute inset-x-3 bottom-0 h-[2.5px] rounded-t-full bg-[#2563EB]"></span>
+              </button>
+              <button 
+                type="button" 
+                data-tab="concluidos" 
+                class="phone-tab relative py-2.5 font-medium text-slate-600 hover:text-slate-900 transition"
+              >
+                Concluídos
+                <span class="tab-indicator hidden absolute inset-x-3 bottom-0 h-[2.5px] rounded-t-full bg-[#2563EB]"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. Área de conteúdo com fundo cinza-gelo muito claro (#F4F6F9) -->
+          <div class="bg-[#F4F6F9] px-3.5 pt-3 pb-2">
+            <!-- Campo de busca retangular com cantos levemente arredondados -->
+            <div class="relative flex items-center rounded-lg border border-slate-400/80 bg-white px-3 py-2 shadow-[0_1px_2px_rgba(15,23,42,0.03)] focus-within:border-[#2563EB] focus-within:ring-1 focus-within:ring-[#2563EB]">
+              <i data-lucide="search" class="mr-2.5 size-4 shrink-0 text-slate-600"></i>
+              <input 
+                id="phone-search-input"
+                type="text" 
+                placeholder="Buscar lembretes"
+                aria-label="Buscar lembretes"
+                class="w-full bg-transparent text-[12.5px] text-slate-800 placeholder-slate-500 focus:outline-none"
+              />
+              <button 
+                id="clear-search-btn"
+                type="button"
+                aria-label="Limpar busca"
+                class="hidden ml-1 rounded-full p-0.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+              >
+                <i data-lucide="x" class="size-3.5"></i>
+              </button>
+            </div>
+
+            <!-- Lista de cards brancos arredondados -->
+            <div class="phone-scroll mt-3 h-[375px] sm:h-[405px] space-y-2.5 overflow-y-auto pb-3 pr-0.5" id="phone-reminders-list">
+              <!-- Populated & managed via JS -->
+            </div>
+          </div>
+
+          <!-- Android Gesture Pill on matching #F4F6F9 surface -->
+          <div class="flex justify-center bg-[#F4F6F9] pb-2 pt-1">
+            <div class="h-1 w-24 rounded-full bg-slate-400/70"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="mx-auto max-w-6xl px-6 py-16">
+      <h2 class="text-3xl font-bold tracking-tight text-white">
+        Um app para tudo que você não pode esquecer
+      </h2>
+
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- 1. Lembretes -->
+        <div class="group rounded-3xl border border-slate-800 bg-slate-900/80 p-6 transition hover:border-slate-700 hover:bg-slate-900">
+          <i data-lucide="bell" class="size-8 text-blue-500 transition-transform duration-300 group-hover:scale-110"></i>
+          <h3 class="mt-4 font-bold text-white">Lembretes</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">Compromissos e tarefas avisados na hora certa.</p>
+        </div>
+
+        <!-- 2. Contas -->
+        <div class="group rounded-3xl border border-slate-800 bg-slate-900/80 p-6 transition hover:border-slate-700 hover:bg-slate-900">
+          <i data-lucide="receipt" class="size-8 text-blue-500 transition-transform duration-300 group-hover:scale-110"></i>
+          <h3 class="mt-4 font-bold text-white">Contas</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">Nunca mais pague juros por esquecer um vencimento.</p>
+        </div>
+
+        <!-- 3. Listas de compras -->
+        <div class="group rounded-3xl border border-slate-800 bg-slate-900/80 p-6 transition hover:border-slate-700 hover:bg-slate-900">
+          <i data-lucide="shopping-cart" class="size-8 text-blue-500 transition-transform duration-300 group-hover:scale-110"></i>
+          <h3 class="mt-4 font-bold text-white">Listas de compras</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">Monte e marque itens direto no mercado.</p>
+        </div>
+
+        <!-- 4. Manutenção -->
+        <div class="group rounded-3xl border border-slate-800 bg-slate-900/80 p-6 transition hover:border-slate-700 hover:bg-slate-900">
+          <i data-lucide="wrench" class="size-8 text-blue-500 transition-transform duration-300 group-hover:scale-110"></i>
+          <h3 class="mt-4 font-bold text-white">Manutenção</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">Troca de óleo, filtro, revisões da casa e do carro.</p>
+        </div>
+
+        <!-- 5. Saúde -->
+        <div class="group rounded-3xl border border-slate-800 bg-slate-900/80 p-6 transition hover:border-slate-700 hover:bg-slate-900">
+          <i data-lucide="heart-pulse" class="size-8 text-blue-500 transition-transform duration-300 group-hover:scale-110"></i>
+          <h3 class="mt-4 font-bold text-white">Saúde</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">Remédios, consultas e exames sempre em dia.</p>
+        </div>
+
+        <!-- 6. Treinos -->
+        <div class="group rounded-3xl border border-slate-800 bg-slate-900/80 p-6 transition hover:border-slate-700 hover:bg-slate-900">
+          <i data-lucide="dumbbell" class="size-8 text-blue-500 transition-transform duration-300 group-hover:scale-110"></i>
+          <h3 class="mt-4 font-bold text-white">Treinos</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">Sua rotina de academia organizada por dia.</p>
+        </div>
+
+        <!-- 7. Sincronização -->
+        <div class="group rounded-3xl border border-slate-800 bg-slate-900/80 p-6 transition hover:border-slate-700 hover:bg-slate-900">
+          <i data-lucide="refresh-cw" class="size-8 text-blue-500 transition-transform duration-300 group-hover:scale-110"></i>
+          <h3 class="mt-4 font-bold text-white">Sincronização</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">Tudo atualizado em todos os seus aparelhos.</p>
+        </div>
+
+        <!-- 8. Funciona offline -->
+        <div class="group rounded-3xl border border-slate-800 bg-slate-900/80 p-6 transition hover:border-slate-700 hover:bg-slate-900">
+          <i data-lucide="wifi-off" class="size-8 text-blue-500 transition-transform duration-300 group-hover:scale-110"></i>
+          <h3 class="mt-4 font-bold text-white">Funciona offline</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">Use sem internet; sincroniza quando voltar.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA SECTION (#download) -->
+    <section id="download" class="mx-auto max-w-6xl px-6 py-16">
+      <div class="relative overflow-hidden rounded-[2rem] border border-slate-800 bg-slate-900/90 p-10 text-center md:p-16">
+        <!-- Subtle top highlight inside CTA box -->
+        <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-500/40 to-transparent"></div>
+
+        <h2 class="text-4xl font-bold tracking-tight text-white">
+          Deixe que o Avisaí lembre por você.
+        </h2>
+        <p class="mx-auto mt-4 max-w-md text-slate-400">
+          Baixe grátis e crie seu primeiro aviso em segundos.
+        </p>
+
+        <div class="mt-8 flex justify-center">
+          <a href="https://play.google.com/store" target="_blank" rel="noreferrer" class="inline-flex items-center gap-3 rounded-2xl bg-blue-600 px-5 py-3 text-white shadow-lg shadow-blue-600/25 transition hover:brightness-110 active:scale-[0.99]">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="size-6 shrink-0" aria-hidden="true">
+              <path d="M3.609 1.814L13.792 12 3.61 22.186a1.98 1.98 0 0 1-.61-1.43V3.244c0-.553.226-1.064.609-1.43z" fill="#38BDF8"/>
+              <path d="M17.207 8.585L13.792 12l3.415 3.415 3.854-2.192c.785-.446.785-1.999 0-2.446l-3.854-2.192z" fill="#FACC15"/>
+              <path d="M3.61 22.186L13.792 12l3.415 3.415-11.832 6.729c-.665.378-1.367.352-1.765.042z" fill="#F43F5E"/>
+              <path d="M17.207 8.585L5.375 1.856c-.398-.31-1.1-.336-1.766-.042L13.792 12l3.415-3.415z" fill="#4ADE80"/>
+            </svg>
+            <span class="text-left leading-tight">
+              <span class="block text-xs font-normal text-blue-100">Disponível no</span>
+              <span class="font-bold tracking-tight">Google Play</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-slate-800/60 px-6 py-10 text-sm text-slate-400">
+    <span>© 2026 Avisaí. Todos os direitos reservados.</span>
+    <div class="flex flex-wrap items-center gap-6">
+      <button 
+        id="open-terms-btn" 
+        type="button" 
+        class="h-auto p-0 font-medium text-sky-400 transition hover:underline focus:outline-none"
+      >
+        Termos de Uso
+      </button>
+      <span class="text-slate-700 select-none" aria-hidden="true">•</span>
+      <button 
+        id="open-privacy-btn" 
+        type="button" 
+        class="h-auto p-0 font-medium text-sky-400 transition hover:underline focus:outline-none"
+      >
+        Política de Privacidade
+      </button>
+    </div>
+  </footer>
+
+  <!-- TERMS OF USE MODAL -->
+  <div id="terms-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="terms-modal-title">
+    <div class="relative max-h-[85vh] w-full max-w-2xl overflow-hidden rounded-3xl border border-slate-800 bg-slate-900 shadow-2xl">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between border-b border-slate-800 px-6 py-4">
+        <div class="flex items-center gap-2.5">
+          <span class="flex size-8 items-center justify-center rounded-lg bg-blue-600/20 text-blue-400">
+            <i data-lucide="file-text" class="size-5"></i>
+          </span>
+          <h3 id="terms-modal-title" class="text-lg font-bold text-white">Termos de Uso — Avisaí</h3>
+        </div>
+        <button id="close-terms-btn" type="button" class="rounded-full p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white" aria-label="Fechar">
+          <i data-lucide="x" class="size-5"></i>
+        </button>
+      </div>
+
+      <!-- Modal Content -->
+      <div class="max-h-[60vh] overflow-y-auto px-6 py-5 space-y-4 text-sm leading-relaxed text-slate-300">
+        <p class="text-xs text-slate-400">Última atualização: Janeiro de 2026</p>
+
+        <p>
+          Bem-vindo ao <strong>Avisaí</strong>. Ao baixar, instalar ou utilizar nosso aplicativo para Android, você concorda integralmente com estes Termos de Uso. Caso não concorde com alguma condição, recomendamos não utilizar o aplicativo.
+        </p>
+
+        <div>
+          <h4 class="font-bold text-white mb-1">1. Aceitação e Objeto do Serviço</h4>
+          <p class="text-slate-400">
+            O Avisaí é um assistente pessoal de organização que permite criar e gerenciar lembretes, contas a pagar, listas de compras, manutenções periódicas, rotinas de saúde e treinos físicos, oferecendo recursos de uso offline e sincronização entre dispositivos.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-white mb-1">2. Cadastro e Conta do Usuário</h4>
+          <p class="text-slate-400">
+            O uso básico offline dispensa cadastro prévio. Para habilitar a sincronização em nuvem entre múltiplos aparelhos, poderá ser necessário vincular uma conta válida. Você é responsável por manter a confidencialidade de suas credenciais de acesso e pela veracidade das informações inseridas.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-white mb-1">3. Uso Adequado</h4>
+          <p class="text-slate-400">
+            Você compromete-se a utilizar o Avisaí apenas para fins pessoais e lícitos, abstendo-se de realizar engenharia reversa, tentar comprometer a segurança dos servidores de sincronização ou utilizar o aplicativo para atividades ilícitas ou abusivas.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-white mb-1">4. Limitações de Responsabilidade (Saúde, Finanças e Notificações)</h4>
+          <p class="text-slate-400">
+            O Avisaí atua exclusivamente como ferramenta de apoio organizacional:
+          </p>
+          <ul class="mt-1.5 list-disc space-y-1 pl-5 text-slate-400">
+            <li><strong>Saúde:</strong> Lembretes de medicamentos, consultas e exames não substituem orientação, diagnóstico ou prescrição médica profissional.</li>
+            <li><strong>Finanças:</strong> Os avisos de vencimento de contas auxiliam no seu controle pessoal, mas o pagamento pontual, taxas ou eventuais encargos bancários são de responsabilidade exclusiva do usuário.</li>
+            <li><strong>Notificações no Android:</strong> O disparo pontual dos alertas depende das permissões concedidas e das configurações de economia de bateria do sistema operacional do seu aparelho.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-white mb-1">5. Propriedade Intelectual</h4>
+          <p class="text-slate-400">
+            A marca <strong>Avisaí</strong>, seu logotipo, identidade visual, código-fonte, textos e demais elementos do aplicativo são protegidos pelas leis brasileiras de propriedade intelectual e direitos autorais, sendo vedada sua reprodução sem autorização expressa.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-white mb-1">6. Alterações dos Termos e Legislação Aplicável</h4>
+          <p class="text-slate-400">
+            Estes Termos podem ser atualizados periodicamente para refletir melhorias no aplicativo ou exigências legais, entrando em vigor após sua publicação. Estes Termos são regidos pelas leis da República Federativa do Brasil, ficando eleito o foro do domicílio do usuário no Brasil para dirimir eventuais controvérsias.
+          </p>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 bg-slate-900/95 px-6 py-4">
+        <button id="switch-to-privacy-btn" type="button" class="text-xs font-medium text-sky-400 transition hover:underline">
+          Ver Política de Privacidade →
+        </button>
+        <button id="confirm-terms-btn" type="button" class="rounded-xl bg-blue-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-blue-500">
+          Concordo e Fechar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRIVACY POLICY MODAL -->
+  <div id="privacy-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title">
+    <div class="relative max-h-[85vh] w-full max-w-2xl overflow-hidden rounded-3xl border border-slate-800 bg-slate-900 shadow-2xl">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between border-b border-slate-800 px-6 py-4">
+        <div class="flex items-center gap-2.5">
+          <span class="flex size-8 items-center justify-center rounded-lg bg-blue-600/20 text-blue-400">
+            <i data-lucide="shield-check" class="size-5"></i>
+          </span>
+          <h3 id="privacy-modal-title" class="text-lg font-bold text-white">Política de Privacidade — Avisaí</h3>
+        </div>
+        <button id="close-privacy-btn" type="button" class="rounded-full p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white" aria-label="Fechar">
+          <i data-lucide="x" class="size-5"></i>
+        </button>
+      </div>
+
+      <!-- Modal Content -->
+      <div class="max-h-[60vh] overflow-y-auto px-6 py-5 space-y-4 text-sm leading-relaxed text-slate-300">
+        <p class="text-xs text-slate-400">Última atualização: Janeiro de 2026</p>
+        
+        <p>
+          O <strong>Avisaí</strong> respeita a sua privacidade e está comprometido em proteger os dados pessoais que você registra para organizar sua rotina diária, em total conformidade com a <strong>Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018)</strong>.
+        </p>
+
+        <div>
+          <h4 class="font-bold text-white mb-1">1. Coleta Mínima de Dados</h4>
+          <p class="text-slate-400">
+            Coletamos apenas as informações estritamente necessárias para o funcionamento do aplicativo: os registros criados por você (lembretes, contas, listas de compras, manutenções, saúde e treinos) e, caso opte pela sincronização em nuvem, os dados básicos de autenticação da sua conta vinculada.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-white mb-1">2. Armazenamento Local (Offline) e Sincronização na Nuvem</h4>
+          <p class="text-slate-400">
+            Seus registros são salvos localmente no dispositivo para garantir acesso imediato mesmo sem internet. Quando você ativa a sincronização e está conectado, os dados são transmitidos com criptografia (TLS) e armazenados de forma segura na nuvem apenas para manter seus aparelhos atualizados.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-white mb-1">3. Finalidade e Não Compartilhamento</h4>
+          <p class="text-slate-400">
+            Utilizamos seus dados exclusivamente para exibir sua organização pessoal, disparar alertas locais agendados e realizar a sincronização entre seus dispositivos. Não vendemos, alugamos ou compartilhamos seus dados pessoais com terceiros para fins comerciais ou publicitários.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-white mb-1">4. Direitos do Titular e Exclusão de Dados (LGPD)</h4>
+          <p class="text-slate-400">
+            Nos termos da LGPD, você tem direito a acessar, corrigir, exportar e excluir seus dados pessoais a qualquer momento. A exclusão definitiva dos registros locais e da conta sincronizada em nuvem pode ser realizada diretamente nas configurações do aplicativo.
+          </p>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 bg-slate-900/95 px-6 py-4">
+        <button id="switch-to-terms-btn" type="button" class="text-xs font-medium text-sky-400 transition hover:underline">
+          ← Ver Termos de Uso
+        </button>
+        <button id="confirm-privacy-btn" type="button" class="rounded-xl bg-blue-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-blue-500">
+          Entendi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE SCRIPT -->
+  <script>
+    // Initialize Lucide icons on load
+    lucide.createIcons();
+
+    // --- 1. Interactive Smartphone Mockup Logic ("Meus lembretes") ---
+    const initialReminders = [
+      {
+        id: 1,
+        title: 'Tomar vitamina D',
+        category: 'Saúde',
+        badgeBg: 'bg-[#EF4444]',
+        subtitle: 'Hoje • 22:00',
+        when: 'hoje',
+        recurrence: 'Uma vez',
+        done: false
+      },
+      {
+        id: 2,
+        title: 'Comprar Leite e ...',
+        category: 'Outros',
+        badgeBg: 'bg-[#64748B]',
+        subtitle: 'Amanhã • 07:00',
+        when: 'proximos',
+        recurrence: 'Uma vez',
+        done: false
+      },
+      {
+        id: 3,
+        title: 'pagar conta de luz',
+        category: 'Contas',
+        badgeBg: 'bg-[#F59E0B]',
+        subtitle: 'Amanhã • 08:00',
+        when: 'proximos',
+        recurrence: 'Uma vez',
+        done: false
+      },
+      {
+        id: 4,
+        title: 'treino',
+        category: 'Saúde',
+        badgeBg: 'bg-[#EF4444]',
+        subtitle: 'Amanhã • 19:00',
+        when: 'proximos',
+        recurrence: 'Uma vez',
+        done: false
+      }
+    ];
+
+    let reminders = initialReminders.map(item => ({ ...item }));
+    let currentTab = 'todos';
+    let searchQuery = '';
+    let openMenuId = null;
+
+    const listEl = document.getElementById('phone-reminders-list');
+    const tabButtons = document.querySelectorAll('.phone-tab');
+    const searchInput = document.getElementById('phone-search-input');
+    const clearSearchBtn = document.getElementById('clear-search-btn');
+    const backBtn = document.getElementById('phone-back-btn');
+
+    function setActiveTab(tabName) {
+      currentTab = tabName;
+      openMenuId = null;
+      tabButtons.forEach(btn => {
+        const isSelected = btn.dataset.tab === tabName;
+        const indicator = btn.querySelector('.tab-indicator');
+        if (isSelected) {
+          btn.classList.remove('font-medium', 'text-slate-600', 'hover:text-slate-900');
+          btn.classList.add('font-semibold', 'text-[#2563EB]');
+          indicator.classList.remove('hidden');
+        } else {
+          btn.classList.remove('font-semibold', 'text-[#2563EB]');
+          btn.classList.add('font-medium', 'text-slate-600', 'hover:text-slate-900');
+          indicator.classList.add('hidden');
+        }
+      });
+      renderReminders();
+    }
+
+    function renderReminders() {
+      const normalizedSearch = searchQuery.trim().toLowerCase();
+
+      const filtered = reminders.filter(item => {
+        // Tab filtering
+        if (currentTab === 'todos' && item.done) return false;
+        if (currentTab === 'hoje' && (item.done || item.when !== 'hoje')) return false;
+        if (currentTab === 'proximos' && (item.done || item.when !== 'proximos')) return false;
+        if (currentTab === 'concluidos' && !item.done) return false;
+
+        // Search filtering
+        if (normalizedSearch) {
+          const matchTitle = item.title.toLowerCase().includes(normalizedSearch);
+          const matchCat = item.category.toLowerCase().includes(normalizedSearch);
+          const matchSub = item.subtitle.toLowerCase().includes(normalizedSearch);
+          return matchTitle || matchCat || matchSub;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        const isDoneTab = currentTab === 'concluidos';
+        listEl.innerHTML = `
+          <div class="flex h-64 flex-col items-center justify-center rounded-2xl bg-white/80 px-4 text-center text-slate-500 shadow-sm">
+            <i data-lucide="${isDoneTab ? 'check-circle-2' : 'bell-off'}" class="mb-2 size-7 text-slate-400"></i>
+            <p class="text-xs font-medium text-slate-600">
+              ${normalizedSearch ? 'Nenhum lembrete encontrado para a busca.' : (isDoneTab ? 'Nenhum lembrete concluído ainda.' : 'Nenhum lembrete nesta aba.')}
+            </p>
+            ${reminders.length === 0 ? `
+              <button type="button" onclick="resetDemoReminders()" class="mt-3 rounded-lg bg-[#E0ECFF] px-3 py-1.5 text-[11px] font-semibold text-[#2563EB] hover:brightness-95 transition">
+                Restaurar exemplos
+              </button>
+            ` : ''}
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => `
+        <div 
+          class="reminder-card relative rounded-2xl bg-white px-3.5 py-3 shadow-[0_1px_3px_rgba(15,23,42,0.06)] flex items-center gap-3 ${item.done ? 'opacity-75' : ''}"
+        >
+          <!-- Círculo de checkbox à esquerda -->
+          <button 
+            type="button"
+            onclick="toggleReminder(${item.id})"
+            aria-label="${item.done ? 'Desmarcar lembrete' : 'Concluir lembrete'}"
+            class="flex size-5 shrink-0 items-center justify-center rounded-full border-[1.75px] transition active:scale-90 ${item.done ? 'border-[#2563EB] bg-[#2563EB] text-white' : 'border-slate-500 bg-white hover:border-[#2563EB]'}"
+          >
+            ${item.done ? '<i data-lucide="check" class="size-3 stroke-[3]"></i>' : ''}
+          </button>
+
+          <!-- Conteúdo central -->
+          <div class="min-w-0 flex-1">
+            <!-- Linha 1: Título + Badge de categoria -->
+            <div class="flex items-center justify-between gap-2">
+              <p class="truncate text-[13px] font-bold leading-snug ${item.done ? 'line-through text-slate-400' : 'text-slate-900'}">
+                ${item.title}
+              </p>
+              <span class="shrink-0 rounded-full ${item.badgeBg} px-2.5 py-0.5 text-[10px] font-semibold leading-tight text-white">
+                ${item.category}
+              </span>
+            </div>
+
+            <!-- Linha 2: Subtítulo data/hora -->
+            <p class="mt-1 text-[11px] font-medium text-slate-500">
+              ${item.subtitle}
+            </p>
+
+            <!-- Linha 3: Pílula azul clara (#E0ECFF) com ícone de repetição e texto azul (#2563EB) 'Uma vez' -->
+            <div class="mt-1.5">
+              <span class="inline-flex items-center gap-1 rounded-full bg-[#E0ECFF] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#2563EB]">
+                <i data-lucide="repeat" class="size-2.5 stroke-[2.4]"></i>
+                <span>${item.recurrence}</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Menu de três pontinhos verticais (⋮) à direita -->
+          <div class="relative shrink-0">
+            <button 
+              type="button"
+              onclick="toggleCardMenu(event, ${item.id})"
+              aria-label="Mais opções"
+              class="flex size-7 items-center justify-center rounded-full text-slate-700 transition hover:bg-slate-100 active:scale-95"
+            >
+              <i data-lucide="more-vertical" class="size-4"></i>
+            </button>
+
+            ${openMenuId === item.id ? `
+              <div 
+                onclick="event.stopPropagation()"
+                class="absolute right-0 top-8 z-20 w-36 overflow-hidden rounded-xl border border-slate-200 bg-white py-1 text-left shadow-lg"
+              >
+                <button 
+                  type="button" 
+                  onclick="toggleReminder(${item.id})"
+                  class="flex w-full items-center gap-2 px-3 py-2 text-[11.5px] font-medium text-slate-700 hover:bg-slate-50"
+                >
+                  <i data-lucide="${item.done ? 'rotate-ccw' : 'check'}" class="size-3.5 text-[#2563EB]"></i>
+                  <span>${item.done ? 'Reabrir' : 'Concluir'}</span>
+                </button>
+                <button 
+                  type="button" 
+                  onclick="deleteReminder(${item.id})"
+                  class="flex w-full items-center gap-2 px-3 py-2 text-[11.5px] font-medium text-red-600 hover:bg-red-50"
+                >
+                  <i data-lucide="trash-2" class="size-3.5"></i>
+                  <span>Excluir</span>
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    window.toggleReminder = function(id) {
+      openMenuId = null;
+      reminders = reminders.map(r => r.id === id ? { ...r, done: !r.done } : r);
+      renderReminders();
+    };
+
+    window.deleteReminder = function(id) {
+      openMenuId = null;
+      reminders = reminders.filter(r => r.id !== id);
+      renderReminders();
+    };
+
+    window.toggleCardMenu = function(event, id) {
+      event.stopPropagation();
+      openMenuId = openMenuId === id ? null : id;
+      renderReminders();
+    };
+
+    window.resetDemoReminders = function() {
+      reminders = initialReminders.map(item => ({ ...item }));
+      searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      setActiveTab('todos');
+    };
+
+    // Close open card dropdown menu when clicking anywhere outside
+    document.addEventListener('click', () => {
+      if (openMenuId !== null) {
+        openMenuId = null;
+        renderReminders();
+      }
+    });
+
+    // Tab clicks
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        setActiveTab(btn.dataset.tab);
+      });
+    });
+
+    // Search input live filtering
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      if (searchQuery.length > 0) {
+        clearSearchBtn.classList.remove('hidden');
+      } else {
+        clearSearchBtn.classList.add('hidden');
+      }
+      renderReminders();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      searchInput.focus();
+      renderReminders();
+    });
+
+    backBtn.addEventListener('click', () => {
+      window.resetDemoReminders();
+    });
+
+    // Initial render of phone reminders
+    renderReminders();
+
+    // --- 2. Legal Modals (Terms of Use & Privacy Policy) Logic ---
+    const termsModal = document.getElementById('terms-modal');
+    const openTermsBtn = document.getElementById('open-terms-btn');
+    const closeTermsBtn = document.getElementById('close-terms-btn');
+    const confirmTermsBtn = document.getElementById('confirm-terms-btn');
+    const switchToPrivacyBtn = document.getElementById('switch-to-privacy-btn');
+
+    const privacyModal = document.getElementById('privacy-modal');
+    const openPrivacyBtn = document.getElementById('open-privacy-btn');
+    const closePrivacyBtn = document.getElementById('close-privacy-btn');
+    const confirmPrivacyBtn = document.getElementById('confirm-privacy-btn');
+    const switchToTermsBtn = document.getElementById('switch-to-terms-btn');
+
+    function openModal(modalEl) {
+      modalEl.classList.remove('hidden');
+      modalEl.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeModal(modalEl) {
+      modalEl.classList.add('hidden');
+      modalEl.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Terms of Use triggers
+    openTermsBtn.addEventListener('click', () => openModal(termsModal));
+    closeTermsBtn.addEventListener('click', () => closeModal(termsModal));
+    confirmTermsBtn.addEventListener('click', () => closeModal(termsModal));
+    switchToPrivacyBtn.addEventListener('click', () => {
+      closeModal(termsModal);
+      openModal(privacyModal);
+    });
+
+    // Privacy Policy triggers
+    openPrivacyBtn.addEventListener('click', () => openModal(privacyModal));
+    closePrivacyBtn.addEventListener('click', () => closeModal(privacyModal));
+    confirmPrivacyBtn.addEventListener('click', () => closeModal(privacyModal));
+    switchToTermsBtn.addEventListener('click', () => {
+      closeModal(privacyModal);
+      openModal(termsModal);
+    });
+
+    // Backdrop click close
+    [termsModal, privacyModal].forEach(modal => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal(modal);
+      });
+    });
+
+    // ESC key close
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!termsModal.classList.contains('hidden')) closeModal(termsModal);
+        if (!privacyModal.classList.contains('hidden')) closeModal(privacyModal);
+      }
+    });
+  </script>
+</body>
+</html>

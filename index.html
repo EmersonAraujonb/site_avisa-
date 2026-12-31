@@ -84,7 +84,7 @@
         </span>
       </a>
 
-      <nav aria-label="Navegação principal" class="flex flex-wrap items-center gap-2 sm:gap-3">
+      <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-2 sm:gap-3">
         <a href="index.html" class="rounded-full bg-slate-800 px-3.5 py-2 text-sm font-semibold text-white">Início</a>
         <a href="avisai.html" class="rounded-full border border-blue-500/40 bg-blue-600/15 px-4 py-2 text-sm font-semibold text-sky-300 transition hover:bg-blue-600/25 hover:text-white">Avisaí</a>
         <a href="kubo-blast.html" class="rounded-full border border-indigo-500/40 bg-indigo-600/15 px-4 py-2 text-sm font-semibold text-indigo-300 transition hover:bg-indigo-600/25 hover:text-white">Kubo Blast</a>
@@ -94,6 +94,36 @@
             <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
             <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
           </svg>
+        </a>
+      </nav>
+
+      <!-- Botão do menu mobile -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="inline-flex md:hidden size-10 items-center justify-center rounded-xl border border-slate-700/80 bg-slate-900/80 text-slate-200 transition hover:border-slate-500 hover:text-white"
+      >
+        <i data-lucide="menu" id="mobile-menu-icon-open" class="size-5"></i>
+        <i data-lucide="x" id="mobile-menu-icon-close" class="hidden size-5"></i>
+      </button>
+    </div>
+
+    <!-- Menu dropdown mobile -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800/80 bg-[#090d16]/95 backdrop-blur-md">
+      <nav aria-label="Navegação mobile" class="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-4">
+        <a href="index.html" class="rounded-xl bg-slate-800 px-4 py-3 text-sm font-semibold text-white">Início</a>
+        <a href="avisai.html" class="rounded-xl border border-blue-500/40 bg-blue-600/15 px-4 py-3 text-sm font-semibold text-sky-300 transition hover:bg-blue-600/25 hover:text-white">Avisaí</a>
+        <a href="kubo-blast.html" class="rounded-xl border border-indigo-500/40 bg-indigo-600/15 px-4 py-3 text-sm font-semibold text-indigo-300 transition hover:bg-indigo-600/25 hover:text-white">Kubo Blast</a>
+        <a href="https://www.instagram.com/ealabs.dev" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl border border-pink-500/40 bg-gradient-to-tr from-amber-500/20 via-pink-500/20 to-purple-500/20 px-4 py-3 text-sm font-semibold text-pink-200 transition hover:border-pink-400 hover:text-white">
+          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span>Instagram (@ealabs.dev)</span>
         </a>
       </nav>
     </div>
@@ -261,6 +291,34 @@
 
   <script>
     lucide.createIcons();
+
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('mobile-menu-icon-open');
+    const iconClose = document.getElementById('mobile-menu-icon-close');
+
+    if (mobileMenuBtn && mobileMenu) {
+      const setMenuState = (open) => {
+        mobileMenu.classList.toggle('hidden', !open);
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+        mobileMenuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+
+        // Atualiza os ícones mesmo após o Lucide converter <i> em <svg>
+        const openEl = document.getElementById('mobile-menu-icon-open');
+        const closeEl = document.getElementById('mobile-menu-icon-close');
+        if (openEl) openEl.classList.toggle('hidden', open);
+        if (closeEl) closeEl.classList.toggle('hidden', !open);
+      };
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isOpen = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+        setMenuState(!isOpen);
+      });
+
+      mobileMenu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setMenuState(false));
+      });
+    }
 
     function handleEaLabsLogoError(img) {
       if (!img.dataset.fb) {

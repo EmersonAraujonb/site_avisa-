@@ -42,31 +42,62 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-indigo-600 selection:text-white">
 
-  <header class="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-6 py-5">
-    <a href="index.html" class="flex items-center gap-3 text-lg font-bold text-white">
-      <img
-        src="icone_app_2.png"
-        alt="Logo Kubo Blast"
-        onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='icone_app.png';}else{this.style.display='none';this.nextElementSibling.style.display='inline-flex';}"
-        class="size-10 rounded-xl object-cover ring-1 ring-white/20"
-      />
-      <svg class="hidden size-10 rounded-xl ring-1 ring-white/20" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <rect width="64" height="64" rx="14" fill="#07124d"/>
-        <rect x="24" y="8" width="16" height="16" rx="4" fill="#facc15"/>
-        <rect x="24" y="24" width="16" height="16" rx="4" fill="#f59e0b"/>
-        <rect x="40" y="24" width="16" height="16" rx="4" fill="#fbbf24"/>
-        <rect x="8" y="24" width="16" height="16" rx="4" fill="#38bdf8"/>
-        <rect x="8" y="40" width="16" height="16" rx="4" fill="#a855f7"/>
-        <rect x="40" y="40" width="16" height="16" rx="4" fill="#4ade80"/>
-      </svg>
-      <span>Kubo Blast</span>
-    </a>
+  <header class="sticky top-0 z-40 border-b border-blue-900/60 bg-[#050d42]/85 backdrop-blur-md">
+    <div class="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-6 py-4">
+      <a href="index.html" class="flex items-center gap-3 text-lg font-bold text-white">
+        <img
+          src="icone_app_2.png"
+          alt="Logo Kubo Blast"
+          onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='icone_app.png';}else{this.style.display='none';this.nextElementSibling.style.display='inline-flex';}"
+          class="size-10 rounded-xl object-cover ring-1 ring-white/20"
+        />
+        <svg class="hidden size-10 rounded-xl ring-1 ring-white/20" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#07124d"/>
+          <rect x="24" y="8" width="16" height="16" rx="4" fill="#facc15"/>
+          <rect x="24" y="24" width="16" height="16" rx="4" fill="#f59e0b"/>
+          <rect x="40" y="24" width="16" height="16" rx="4" fill="#fbbf24"/>
+          <rect x="8" y="24" width="16" height="16" rx="4" fill="#38bdf8"/>
+          <rect x="8" y="40" width="16" height="16" rx="4" fill="#a855f7"/>
+          <rect x="40" y="40" width="16" height="16" rx="4" fill="#4ade80"/>
+        </svg>
+        <span>Kubo Blast</span>
+      </a>
 
-    <nav aria-label="Navegação Kubo Blast" class="flex flex-wrap items-center gap-2.5 text-sm">
-      <a href="index.html" class="rounded-full border border-blue-800/80 bg-blue-950/60 px-4 py-2 font-medium text-slate-200 hover:bg-blue-900/60">EA Labs</a>
-      <a href="avisai.html" class="rounded-full border border-blue-800/80 bg-blue-950/60 px-4 py-2 font-medium text-sky-300 hover:bg-blue-900/60">Avisaí</a>
-      <a href="privacidade-kubo-blast.html" class="rounded-full border border-blue-800/80 bg-blue-950/60 px-4 py-2 font-medium text-indigo-300 hover:bg-blue-900/60">Privacidade</a>
-    </nav>
+      <nav aria-label="Navegação Kubo Blast" class="hidden md:flex items-center gap-2.5 text-sm">
+        <a href="index.html" class="rounded-full border border-blue-800/80 bg-blue-950/60 px-4 py-2 font-medium text-slate-200 hover:bg-blue-900/60">EA Labs</a>
+        <a href="avisai.html" class="rounded-full border border-blue-800/80 bg-blue-950/60 px-4 py-2 font-medium text-sky-300 hover:bg-blue-900/60">Avisaí</a>
+        <a href="privacidade-kubo-blast.html" class="rounded-full border border-blue-800/80 bg-blue-950/60 px-4 py-2 font-medium text-indigo-300 hover:bg-blue-900/60">Privacidade</a>
+      </nav>
+
+      <!-- Botão do menu mobile -->
+      <button
+        id="kubo-mobile-menu-btn"
+        type="button"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        aria-controls="kubo-mobile-menu"
+        class="inline-flex md:hidden size-10 items-center justify-center rounded-xl border border-blue-800/80 bg-blue-950/70 text-slate-200 transition hover:border-blue-600 hover:text-white active:scale-95"
+      >
+        <svg id="kubo-menu-icon-open" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" y1="6" x2="20" y2="6"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="18" x2="20" y2="18"></line>
+        </svg>
+        <svg id="kubo-menu-icon-close" class="hidden size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Menu dropdown mobile -->
+    <div id="kubo-mobile-menu" class="hidden md:hidden border-t border-blue-900/70 bg-[#040c44]/95 backdrop-blur-md">
+      <nav aria-label="Navegação mobile Kubo Blast" class="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-4 text-sm">
+        <a href="index.html" class="rounded-xl border border-blue-800/80 bg-blue-950/60 px-4 py-3 font-medium text-slate-200 hover:bg-blue-900/60">EA Labs</a>
+        <a href="avisai.html" class="rounded-xl border border-blue-800/80 bg-blue-950/60 px-4 py-3 font-medium text-sky-300 hover:bg-blue-900/60">Avisaí</a>
+        <a href="privacidade-kubo-blast.html" class="rounded-xl border border-blue-800/80 bg-blue-950/60 px-4 py-3 font-medium text-indigo-300 hover:bg-blue-900/60">Privacidade</a>
+      </nav>
+    </div>
   </header>
 
   <main class="flex-1 mx-auto w-full max-w-6xl px-6 py-8 md:py-12">
@@ -273,7 +304,47 @@
   </footer>
 
   <script>
-    lucide.createIcons();
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+
+    const kuboMenuBtn = document.getElementById('kubo-mobile-menu-btn');
+    const kuboMenu = document.getElementById('kubo-mobile-menu');
+
+    if (kuboMenuBtn && kuboMenu) {
+      const setKuboMenuState = (open) => {
+        kuboMenu.classList.toggle('hidden', !open);
+        kuboMenuBtn.setAttribute('aria-expanded', String(open));
+        kuboMenuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+
+        const openEl = document.getElementById('kubo-menu-icon-open');
+        const closeEl = document.getElementById('kubo-menu-icon-close');
+        if (openEl) openEl.classList.toggle('hidden', open);
+        if (closeEl) closeEl.classList.toggle('hidden', !open);
+      };
+
+      kuboMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = kuboMenuBtn.getAttribute('aria-expanded') === 'true';
+        setKuboMenuState(!isOpen);
+      });
+
+      kuboMenu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setKuboMenuState(false));
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!kuboMenu.contains(e.target) && !kuboMenuBtn.contains(e.target)) {
+          setKuboMenuState(false);
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth >= 768) {
+          setKuboMenuState(false);
+        }
+      });
+    }
 
     (function renderStaticKuboBoard() {
       const boardEl = document.getElementById('kubo-board-8x8');

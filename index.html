@@ -6,7 +6,7 @@
   <title>EA Labs — Aplicativos e Jogos para Android</title>
   <meta name="description" content="EA Labs: estúdio independente de aplicativos e jogos para Android. Acesse o Avisaí e o Kubo Blast." />
   <meta name="theme-color" content="#090d16" />
-  <link rel="icon" type="image/jpeg" href="logo_ealabs_2.jpeg" />
+  <link rel="icon" type="image/x-icon" href="./assets/favicon.ico" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -69,7 +69,7 @@
         <span class="relative flex size-10 items-center justify-center overflow-hidden rounded-xl ring-1 ring-white/15 transition-transform duration-300 group-hover:scale-105">
           <img
             id="ealabs-header-logo"
-            src="logo_ealabs_2.jpeg"
+            src="./assets/logo_ealabs.png"
             alt="Logo oficial EA Labs"
             onerror="handleEaLabsLogoError(this)"
             class="h-full w-full object-cover"
@@ -265,7 +265,7 @@
     function handleEaLabsLogoError(img) {
       if (!img.dataset.fb) {
         img.dataset.fb = '1';
-        img.src = 'logo_ealabs.jpeg';
+        img.src = 'logo_ealabs.png';
         return;
       }
       if (img.dataset.fb === '1') {
